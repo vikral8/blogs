@@ -1,0 +1,88 @@
+<ng-template #loadingState>
+  <div class="blog-card">
+    <h2 class="blog-title placeholder-glow">
+      <span class="placeholder col-8"></span>
+    </h2>ite
+    <p class="blog-meta placeholder-glow">
+      <i class="fas fa-user text-muted"></i> <span class="placeholder col-2"></span>
+      &nbsp; | &nbsp;
+      <i class="fas fa-calendar-alt text-muted"></i> <span class="placeholder col-3"></span>
+      &nbsp; | &nbsp;
+      <i class="fas fa-clock text-muted"></i> <span class="placeholder col-2"></span>
+      &nbsp; | &nbsp;
+      <i class="fas fa-thumbs-up text-muted"></i> <span class="placeholder col-1"></span>
+    </p>
+    <div class="blog-img placeholder-glow mb-4 " style="height: 200px; background-color: #e0e0e0;">
+      <span class="placeholder col-12"></span>
+    </div>
+
+    <div class="blog-content">
+      <p class="description placeholder-glow">
+        <span class="placeholder col-12"></span>
+        <span class="placeholder col-10"></span>
+      </p>
+      <p class="content placeholder-glow">
+        <span class="placeholder col-12"></span>
+        <span class="placeholder col-12"></span>
+        <span class="placeholder col-8"></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <h5 class="placeholder-glow">
+      <span class="placeholder col-3"></span>
+    </h5>
+    <div class="border p-2 mb-2 rounded placeholder-glow">
+      <span class="placeholder col-4"></span>:
+      <span class="placeholder col-8"></span>
+    </div>
+    <div class="text-muted placeholder-glow">
+      <span class="placeholder col-5"></span>
+    </div>
+  </div>
+</ng-template>
+
+<div class="blog-wrapper">
+  <button class="back-btn mb-4" (click)="goBack()">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+
+  <div class="blog-card" *ngIf="blog?.length; else loadingState">
+    <h2 class="blog-title">{{ blog[0].title }}</h2>
+
+    <p class="blog-meta">
+      <i class="fas fa-user"></i> {{ blog[0].author }}
+      &nbsp; | &nbsp;
+      <i class="fas fa-calendar-alt"></i> {{ blog[0].publishedAt | date: 'mediumDate' }}
+      &nbsp; | &nbsp;
+      <i class="fas fa-clock"></i> {{ blog[0].publishedAt | date: 'shortTime' }}
+      &nbsp; | &nbsp;
+      <i class="fas fa-thumbs-up"></i> {{ blog[0].likeCount }}
+    </p>
+
+    <img [src]="blog[0].urlToImage" class="blog-img mb-4" alt="blog Image" />
+
+    <div class="blog-content">
+      <p class="description">{{ blog[0].description }}</p>
+      <p class="content" [innerHTML]="blog[0].content"></p>
+    </div>
+  </div>
+
+  <div *ngIf="blog.comments && blog[0].comments.length > 0" class="mt-3">
+    <h5>Comments</h5>
+    <div *ngFor="let comment of blog[0].comments" class="border p-2 mb-2 rounded">
+      <strong>{{ comment.username }}</strong>: {{ comment.comment }}
+    </div>
+  </div>
+  <div *ngIf="!blog.comments || blog.comments.length === 0" class="text-muted">
+    No comments yet.
+  </div>
+
+
+  <ng-template #loadingState>
+    <div class="loading-state text-center">
+      <p>Loading blog...</p>
+    </div>
+  </ng-template>
+</div>

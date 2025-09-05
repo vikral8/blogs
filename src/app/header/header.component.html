@@ -1,0 +1,120 @@
+<div class="top-header">
+  <div class="container">
+    <div class="top-header-content">
+      <div class="welcome-text" *ngIf="isLoggedIn">
+        Welcome, {{ loggedInUser?.userName }}!
+      </div>
+      <div class="auth-buttons">
+        <a *ngIf="!isLoggedIn" routerLink="/login">Login</a>
+        <button *ngIf="isLoggedIn" (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="header-container" [class.sticky]="isSticky">
+  <div class="container">
+    <div class="header-desktop">
+      <div class="header-logo">
+        <a routerLink="/">
+          <img alt="Blogster Logo" src="assets/logo-new.png">
+        </a>
+      </div>
+      <div class="header-menu">
+        <nav class="main-nav">
+          <ul>
+            <li class="nav-item" id="nav-home">
+              <a class="nav-link" routerLink="/">Home</a>
+            </li>
+
+            <li class="nav-item has-dropdown" id="nav-company">
+              <a routerLink="/about" class="nav-link">About</a>
+              <div class="dropdown-content" id="dropdown-company">
+                <div class="row align-items-center">
+                  <div class="col-4">
+                    <img src="assets/about.jpg" alt="About Blogster">
+                  </div>
+                  <div class="col-8">
+                    <h4>About Blogster</h4>
+                    <p>Learn more about our story and vision.</p>
+                    <a routerLink="/about">Read More</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" id="nav-blogs">
+              <a class="nav-link" routerLink="/blog">Blogs</a>
+            </li>
+
+            <li class="nav-item has-dropdown" id="nav-categories">
+              <a href="javascript:void(0)" class="nav-link">Categories</a>
+              <div class="dropdown-content" id="dropdown-categories">
+                <div class="row align-items-center">
+                  <div class="col-4">
+                    <img src="assets/categories.jpg" alt="Categories">
+                  </div>
+                  <div class="col-8">
+                    <h4>Explore Categories</h4>
+                    <p>Find blogs based on your interests.</p>
+                    <a routerLink="/categories" class="dropdown-btn">Browse</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" id="nav-contact">
+              <a class="nav-link" routerLink="/contact-us">Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-button">
+        <a routerLink="/add-blog" class="unique-button">Write a Blog</a>
+      </div>
+    </div>
+
+    <div class="header-mobile">
+  <div class="mobile-logo">
+    <a routerLink="/">
+      <img alt="Blogster Logo" src="assets/logo-new.png">
+    </a>
+  </div>
+
+  <div class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="container mobile-menu px-4" [class.open]="isMobileMenuOpen">
+    <div class="row">
+      
+      <div class="col-9">
+        <ul class="list-unstyled mb-0">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/about">About</a></li>
+          <li><a routerLink="/blog">Blogs</a></li>
+          <li><a routerLink="/categories">Categories</a></li>
+          <li><a routerLink="/contact-us">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-3 d-flex justify-content-end align-items-start">
+        <button class="close-button" (click)="toggleMobileMenu()">&times;</button>
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <!-- Button -->
+      <div class="col-12">
+        <a routerLink="/add-blog" class=" w-100 unique-button">
+          Write a Blog
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>

@@ -1,0 +1,24 @@
+.card {
+
+    margin: auto;
+    border-radius: 10px;
+}
+
+.form-group label {
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+.btn {
+    min-width: 150px;
+}
+
+.text-danger {
+    font-weight: bold;
+}
+
+.submit {
+    margin-right: 10px;
+}
+

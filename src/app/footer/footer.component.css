@@ -1,0 +1,160 @@
+.vik-padding-t-150 {
+  padding-top: 75px;
+}
+
+.bg-light {
+  background-color: #f8f9fa;
+}
+
+.vik-common-title-se h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.vik-common-title-se p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.vik-request-for-quote-se {
+  background-color: #F6EFD6;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.vik-common-title-se h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.vik-check-list {
+  list-style: none;
+  padding: 0;
+}
+
+.vik-check-list li {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.vik-check-list li span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #007bff;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.vik-form .form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.vik-form .form-control {
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.vik-form .form-control:focus {
+  border-color: #525252;
+  box-shadow: 0 0 5px rgba(146, 146, 146, 0.5);
+}
+
+
+
+
+.vik-footer {
+  background-color: #333;
+  color: white;
+  margin: 20px;
+  padding: 50px 0;
+  border-radius: 52px;
+}
+
+
+.all-offices h4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.all-offices p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.vik-footer-links-se {
+  margin-top: 50px;
+}
+
+.vik-footer-links .heading4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.vik-footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.vik-footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.vik-footer-links ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.vik-footer-links ul li a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.address-section img {
+  width: 20px;
+  height: 20px;
+}
+
+.vik-social-icons {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.vik-social-icons img {
+  width: 24px;
+  height: 24px;
+}
+
+.vik-copyright-footer {
+  border-top: 1px solid #444;
+  margin-top: 30px;
+}
+
+.footer-logo ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-logo ul li {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.footer-logo ul li a {
+  color: #007bff;
+  text-decoration: none;
+}

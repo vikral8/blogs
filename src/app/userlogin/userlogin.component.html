@@ -1,0 +1,54 @@
+<div class="top-container">
+    <div class="main">
+        <input type="checkbox" id="chk" aria-hidden="true">
+
+        <!-- Sign Up Form -->
+        <div class="signup">
+            <form [formGroup]="signUpForm">
+                <label for="chk" aria-hidden="true">Sign up</label>
+                <input type="text" placeholder="User name" formControlName="userName">
+                <div *ngIf="signUpForm.controls['userName'].invalid && signUpForm.controls['userName'].touched">
+                    <p class="error text-center ">Username is required.</p>
+                </div>
+
+                <input type="email" placeholder="Email" formControlName="email">
+                <div *ngIf="signUpForm.controls['email'].invalid && signUpForm.controls['email'].touched">
+                    <p class="error text-center">Enter a valid email.</p>
+                </div>
+
+                <input type="password" placeholder="Password" formControlName="password">
+                <div *ngIf="signUpForm.controls['password'].invalid && signUpForm.controls['password'].touched">
+                    <p class="error text-center">Password must be at least 8 characters.</p>
+                </div>
+
+                <div *ngIf="userExists">
+                    <p class="error text-center">User already exists!</p>
+                </div>
+
+                <button type="submit" (click)="onSignUp()" [disabled]="signUpForm.invalid">Sign up</button>
+            </form>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login">
+            <form [formGroup]="loginForm">
+                <label for="chk" aria-hidden="true">Login</label>
+                <input type="text" placeholder="User name" formControlName="userName">
+                <div *ngIf="loginForm.controls['userName'].invalid && loginForm.controls['userName'].touched">
+                    <p class="error text-center">Username is required.</p>
+                </div>
+
+                <input type="password" placeholder="Password" formControlName="password">
+                <div *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched">
+                    <p class="error text-center">Password is required.</p>
+                </div>
+
+                <div *ngIf="invalidLogin">
+                    <p class="error text-center">Invalid username or password.</p>
+                </div>
+
+                <button type="submit" (click)="onLogin()" [disabled]="loginForm.invalid">Login</button>
+            </form>
+        </div>
+    </div>
+</div>

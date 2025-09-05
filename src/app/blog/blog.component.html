@@ -1,0 +1,99 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <h2>Latest Blogs</h2>
+    <button *ngIf="isUserLoggedIn" class="btn btn-primary btn-sm add-btn" (click)="addNewBlog()">
+      <i class="fa fa-plus"></i> Add New Post
+    </button>
+  </div>
+ <div *ngIf="blogList.length === 0" class="row">
+  <div *ngFor="let skeleton of [1, 2, 3]" class="col-md-4 mb-4">
+    <div class="card h-100">
+      <!-- Image Placeholder -->
+      <div class="card-img-top bg-secondary placeholder-glow" style="height: 200px;"></div>
+
+      <div class="card-body">
+        <h5 class="card-title placeholder-glow">
+          <span class="placeholder col-8"></span>
+        </h5>
+        <p class="card-text placeholder-glow">
+          <span class="placeholder col-6"></span>
+          <span class="placeholder col-4"></span>
+        </p>
+        <p class="card-text placeholder-glow">
+          <span class="placeholder col-12"></span>
+          <span class="placeholder col-10"></span>
+          <span class="placeholder col-8"></span>
+        </p>
+      </div>
+
+      <div class="card-footer d-flex justify-content-between">
+        <div class="placeholder-glow">
+          <span class="placeholder col-4"></span>
+        </div>
+        <div class="placeholder-glow">
+          <span class="placeholder col-2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="row">
+    <div *ngFor="let article of blogList" class="col-md-4 mb-4">
+      <div class="card h-100">
+        <a [routerLink]="['/blog', article.source.id]">
+          <img [src]="article.urlToImage" class="card-img-top fixed-img" alt="Article Image" />
+        </a>
+        <div class="card-body">
+          <h5 class="card-title">{{ article.title }}</h5>
+          <p class="card-text">
+            <small class="text-muted">
+              By {{ article.author || 'Unknown' }} - {{ article.publishedAt | date: 'medium' }}
+            </small>
+          </p>
+          <p class="card-text">{{ truncateText(article.description, 15) }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center"
+          [attr.data-article-id]="article.source.id">
+          <div>
+            <a [routerLink]="['/blog', article.source.id]" class="btn btn-outline-secondary btn-sm">
+              <i class="fa fa-eye"></i> View
+            </a>
+            <button *ngIf="isUserLoggedIn" class="btn btn-outline-primary btn-sm"
+              (click)="editBlog($event, article.source.id)">
+              <i class="fa fa-edit"></i> Edit
+            </button>
+            <button *ngIf="isUserLoggedIn" class="btn btn-outline-danger btn-sm"
+              (click)="deleteBlog(article.source.id)">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+          <!-- Like Button -->
+          <div>
+            <button *ngIf="isUserLoggedIn" class="btn btn-sm btn-outline-success" (click)="likeBlog(article.source.id)">
+              <i class="fa fa-thumbs-up"></i> {{ article.likeCount || 0 }}
+            </button>
+          </div>
+        </div>
+        <!-- Comment Section -->
+        <div class="card-footer" *ngIf="isUserLoggedIn">
+          <button class="btn btn-sm btn-outline-secondary" (click)="toggleCommentSection(article)">
+            <i class="fa fa-comment"></i> Comments ({{ article.comments?.length || 0 }})
+          </button>
+          <div *ngIf="article.showComments" class="mt-2">
+            <div *ngFor="let comment of article.comments" class="border p-2 mb-1">
+              <strong>{{ comment.user }}</strong>: {{ comment.text }}
+            </div>
+            <div class="d-flex mt-2">
+              <input [(ngModel)]="article.newComment" class="form-control form-control-sm"
+                placeholder="Add a comment..." />
+              <button class="btn btn-sm btn-primary ms-2" (click)="addComment(article.source.id, article.newComment)">
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

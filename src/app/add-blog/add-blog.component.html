@@ -1,0 +1,82 @@
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="mb-4 text-center">Add a New Blog</h2>
+
+        <form [formGroup]="blogForm" (ngSubmit)="onSubmit()">
+            <div class="form-control">
+                <label for="title">Blog Title <span class="text-danger">*</span></label>
+                <input type="text" id="title" class="form-control" formControlName="title"
+                    placeholder="Enter blog title" />
+                <div *ngIf="blogForm.get('title')?.invalid && blogForm.get('title')?.touched" class="text-danger">
+                    Title is required.
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="url">Blog URL <span class="text-danger">*</span></label>
+                <input type="text" id="url" class="form-control" formControlName="url" placeholder="Enter blog URL" />
+                <div *ngIf="blogForm.get('url')?.invalid && blogForm.get('url')?.touched" class="text-danger">
+                    Blog URL is required.
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="urlToImage">Image URL <span class="text-danger">*</span></label>
+                <input type="text" id="urlToImage" class="form-control" formControlName="urlToImage"
+                    placeholder="Paste image URL here" />
+                <div *ngIf="blogForm.get('urlToImage')?.invalid && blogForm.get('urlToImage')?.touched"
+                    class="text-danger">
+                    Image URL is required.
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="author">Author Name <span class="text-danger">*</span></label>
+                <input type="text" id="author" class="form-control" formControlName="author" placeholder="Your name" />
+                <div *ngIf="blogForm.get('author')?.invalid && blogForm.get('author')?.touched" class="text-danger">
+                    Author name is required.
+                </div>
+            </div>
+
+            <div class="form-group" formGroupName="source">
+                <div class="form-control">
+                    <label for="sourceName">Source Name <span class="text-danger">*</span></label>
+                    <input type="text" id="sourceName" class="form-control" formControlName="name"
+                        placeholder="Enter source name" />
+                    <div *ngIf="source.get('name')?.invalid && source.get('name')?.touched" class="text-danger">
+                        Source name is required.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="description">Blog Description <span class="text-danger">*</span></label>
+                <textarea id="description" class="form-control" formControlName="description" rows="4"
+                    placeholder="Description Likhiye"></textarea>
+                <div *ngIf="blogForm.get('description')?.invalid && blogForm.get('description')?.touched"
+                    class="text-danger">
+                    Description is required.
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="content">Blog Content <span class="text-danger">*</span></label>
+                <quill-editor formControlName="content"></quill-editor>
+                <div *ngIf="blogForm.get('content')?.invalid && blogForm.get('content')?.touched" class="text-danger">
+                    Blog content is required.
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label for="publishedAt">Published Date</label>
+                <input type="text" id="publishedAt" class="form-control" formControlName="publishedAt" readonly />
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-sm mr-3 submit" [disabled]="blogForm.invalid">Submit
+                    Blog</button>
+                <button type="button" class="btn btn-secondary btn-sm" (click)="cancel()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
